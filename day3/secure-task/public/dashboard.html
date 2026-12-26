@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureTask Error Handling Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>SecureTask Error Handling Dashboard</h1>
+    <div class="controls">
+      <span id="conn" class="badge offline">connecting…</span>
+      <span id="mode" class="badge">mode: -</span>
+      <button id="demo-toggle" type="button">Start demo traffic</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card"><h2>Total requests</h2><p id="totalRequests" class="value">0</p><small id="split">live 0 / demo 0</small></div>
+      <div class="card"><h2>Requests / sec</h2><p id="requestsPerSecond" class="value">0</p><small>5 second average</small></div>
+      <div class="card"><h2>Avg latency</h2><p id="avgLatencyMs" class="value">0</p><small id="p95">p95 0 ms</small></div>
+      <div class="card"><h2>Errors handled</h2><p id="errorsHandled" class="value">0</p><small id="errorSplit">operational 0 / masked 0</small></div>
+      <div class="card"><h2>Masked 500s</h2><p id="maskedErrors" class="value">0</p><small id="leaks">leaks: 0</small></div>
+      <div class="card"><h2>Header coverage</h2><p id="securityHeaderCoverage" class="value">0</p><small id="powered">x-powered-by leaks: 0</small></div>
+      <div class="card"><h2>Blocked requests</h2><p id="blockedRequests" class="value">0</p><small>400 / 403 / 413 rejections</small></div>
+      <div class="card"><h2>Tasks stored</h2><p id="tasks" class="value">0</p><small id="demoSent">demo sent 0</small></div>
+      <div class="card"><h2>Uptime</h2><p id="uptime" class="value">0s</p><small id="updated">-</small></div>
+      <div class="card"><h2>Memory</h2><p id="heap" class="value">0</p><small id="rss">rss 0 MB</small></div>
+    </section>
+
+    <section class="panel wide">
+      <h2>Requests per second (last 60s)</h2>
+      <canvas id="timeline" width="900" height="160"></canvas>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Error status codes</h2>
+        <ul id="errorStatuses" class="bars wide-label"></ul>
+      </div>
+      <div class="panel">
+        <h2>Handler outcomes</h2>
+        <ul id="outcomes" class="headers"></ul>
+      </div>
+      <div class="panel">
+        <h2>Status codes</h2>
+        <ul id="status" class="bars"></ul>
+      </div>
+      <div class="panel">
+        <h2>Security headers</h2>
+        <ul id="headers" class="headers"></ul>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <h2>Recent requests</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Source</th><th>Method</th><th>Path</th><th>Status</th><th>Latency</th></tr></thead>
+        <tbody id="recent"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/dashboard/dashboard.js"></script>
+</body>
+</html>
